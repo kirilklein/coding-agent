@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from langchain_ollama import ChatOllama
-from langgraph.prebuilt import create_react_agent
+from langgraph.prebuilt import ToolNode, create_react_agent
 
 from tools import ALL_TOOLS
 
@@ -21,4 +21,5 @@ Rules:
 
 def build_agent(model: str = "gemma4:e2b", base_url: str = "http://localhost:11434"):
     llm = ChatOllama(model=model, base_url=base_url, temperature=0)
-    return create_react_agent(llm, ALL_TOOLS, prompt=SYSTEM_PROMPT)
+    tool_node = ToolNode(ALL_TOOLS, handle_tool_errors=True)
+    return create_react_agent(llm, tool_node, prompt=SYSTEM_PROMPT)

@@ -11,13 +11,13 @@ from langchain_core.tools import tool
 @tool
 def read_file(path: str) -> str:
     """Read the full contents of a text file at the given path."""
-    return Path(path).read_text()
+    return Path(path).expanduser().read_text()
 
 
 @tool
 def write_file(path: str, content: str) -> str:
     """Write content to a file, creating parent directories as needed. Overwrites existing files."""
-    file_path = Path(path)
+    file_path = Path(path).expanduser()
     file_path.parent.mkdir(parents=True, exist_ok=True)
     file_path.write_text(content)
     return f"wrote {len(content)} chars to {path}"
@@ -27,7 +27,7 @@ def write_file(path: str, content: str) -> str:
 def list_dir(path: str = ".") -> str:
     """List the entries in a directory, one per line. Directories end with '/'."""
     entries = []
-    for entry in sorted(Path(path).iterdir()):
+    for entry in sorted(Path(path).expanduser().iterdir()):
         entries.append(f"{entry.name}/" if entry.is_dir() else entry.name)
     return "\n".join(entries) if entries else "(empty)"
 
